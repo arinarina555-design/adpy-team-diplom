@@ -19,7 +19,6 @@ from vk_api.keyboard import VkKeyboard, VkKeyboardColor
 from vk_api.longpoll import VkEventType, VkLongPoll
 
 from models import (
-    DEFAULT_DB_URL,
     BlackList,
     BotUser,
     Favourite,
@@ -402,7 +401,7 @@ def parse_age_range(text: str) -> tuple[int, int] | None:
     return (a, b) if 14 <= a <= b <= 99 else None
 
 
-# ============================================================ Бот (на основе basic_code.py)
+# ============================================================ Бот
 def make_keyboard() -> str:
     kb = VkKeyboard(one_time=False)
     kb.add_button(BTN_NEXT, color=VkKeyboardColor.PRIMARY)
@@ -437,7 +436,7 @@ class Bot:
         self.vk.method("messages.send", params)
 
     def send_card(self, user_id, card: Card):
-        """Имя, ссылка и 3 фото attachment-ами; если ВК не принял фото — отправим ссылки на них."""
+        """Имя, ссылка и 3 фото; если ВК не принял фото — отправим ссылки на них."""
         try:
             self.write_msg(user_id, card.text(), card.attachment)
         except vk_api.ApiError:

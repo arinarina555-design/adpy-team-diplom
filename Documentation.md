@@ -50,7 +50,7 @@ pip install -r requirements.txt
    CREATE DATABASE vkinder;
    ```
 
-2. Таблицы бот создаёт при запуске.
+2. Таблицы бот создаёт при запуске. [Схема проекта](https://drive.google.com/file/d/1n7AnEu75z6bBMt-SXtlr-03AUDESvh85/view)
 
 3. SQL-скрипты создания таблиц для PostgreSQL можно вывести командой:
 
